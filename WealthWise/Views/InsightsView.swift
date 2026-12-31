@@ -176,7 +176,7 @@ struct MonthlyReviewView: View {
 
     private enum Format { case pdf, csv }
 
-    private func export(_ format: Format, sections: [(heading: String, lines: [String])], engine: FinanceEngine) {
+    private func export(_ format: Format, sections: [ReviewSection], engine: FinanceEngine) {
         exportError = nil
         let key = AppSettings.monthKey(month)
         do {

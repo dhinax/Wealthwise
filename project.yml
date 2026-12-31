@@ -1,0 +1,59 @@
+name: WealthWise
+options:
+  bundleIdPrefix: com.selvin
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  WealthWise:
+    type: application
+    platform: iOS
+    sources:
+      - path: WealthWise
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.selvin.wealthwise   # change to something unique to you
+        INFOPLIST_FILE: WealthWise/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        # Set DEVELOPMENT_TEAM to your Apple ID team (Xcode > Signing & Capabilities) after generating.
+  WealthWiseTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: WealthWiseTests
+    dependencies:
+      - target: WealthWise
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.selvin.wealthwise.tests
+  WealthWiseUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: WealthWiseUITests
+    dependencies:
+      - target: WealthWise
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.selvin.wealthwise.uitests
+schemes:
+  WealthWise:
+    build:
+      targets:
+        WealthWise: all
+    test:
+      targets:
+        - WealthWiseTests
+        - WealthWiseUITests
